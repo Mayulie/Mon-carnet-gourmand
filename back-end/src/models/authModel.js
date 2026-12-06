@@ -42,3 +42,16 @@ export const pseudoUnique = async (pseudo) => {
             return result.rows.length === 0; 
         };
 
+export const trouverParId = async (id) => {
+            const query = `
+            SELECT ${COLONNES_PUBLIQUES}
+            FROM utilisateur
+            WHERE id = $1
+            `;
+
+            const values = [id];
+            const result = await pool.query(query, values);
+
+            return result.rows[0] ?? null;
+
+};

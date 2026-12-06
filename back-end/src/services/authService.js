@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import * as authModel from "../models/authModel.js";
 import { ErreurHttp } from "../erreurs.js";
+import jwt from "jsonwebtoken";
 
 export const inscriptionService = async (donnees) => {
 
@@ -10,11 +11,18 @@ export const inscriptionService = async (donnees) => {
         throw new ErreurHttp(400, "Tous les champs sont obligatoires");
     }
 
+    const emailNormalise = email.trim().toLowerCase();
+    const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailValide.test(emailNormalise)) {
+        throw new ErreurHttp(400, "L'adresse email est invalide");
+    }
+
     if (mot_de_passe !== confirmation_mot_de_passe) {
         throw new ErreurHttp(400, "Les mots de passe ne correspondent pas");
     }
 
-    const emailExistant = await authModel.connexionParEmail(email);
+    const emailExistant = await authModel.connexionParEmail(emailNormalise);
 
     if (emailExistant) {
         throw new ErreurHttp(409, "Cet email est déjà utilisé");
@@ -22,7 +30,7 @@ export const inscriptionService = async (donnees) => {
 
     const pseudoDisponible = await authModel.pseudoUnique(pseudo);
 
-    if(!pseudoDisponible) {
+    if (!pseudoDisponible) {
         throw new ErreurHttp(409, "Ce pseudo est déjà utilisé");
     }
 
@@ -32,10 +40,56 @@ export const inscriptionService = async (donnees) => {
         nom,
         prenom,
         pseudo,
-        email,
+        emailNormalise,
         mot_de_passe_hash
     );
 
     return nouvelUtilisateur;
+};
+
+export const connexionService = async (donnees) => {
+    const { email, mot_de_passe } = donnees;
+
+    if (!email || !mot_de_passe) {
+        throw new ErreurHttp(422, "L'email et le mot de passe sont obligatoires");
+    }
+
+    const emailNormalise = email.trim().toLowerCase();
+    const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailValide.test(emailNormalise)) {
+        throw new ErreurHttp(422, "L'adresse email est invalide");
+    }
+    const utilisateur = await authModel.connexionParEmail(emailNormalise);
+
+    if (!utilisateur) {
+        throw new ErreurHttp(401, "Email ou mot de passe incorrect");
+    }
+
+    const motDePasseValide = await bcrypt.compare(
+        mot_de_passe,
+        utilisateur.mot_de_passe_hash
+    );
+
+    if (!motDePasseValide) {
+        throw new ErreurHttp(401, "Email ou mot de passe incorrect");
+    }
+
+    const token = jwt.sign({ sub: utilisateur.id }, process.env.JWT_SECRET, { expiresIn: "24h" });
+
+    const { mot_de_passe_hash, ...compte } = utilisateur;
+
+    return { compte, token };
+};
+
+export const recupererMoiService = async (id) => {
+    const utilisateur = await authModel.trouverParId(id);
+
+    if (!utilisateur) {
+        throw new ErreurHttp(404, "Utilisateur introuvable");
+
+    }
+
+    return utilisateur;
 };
 
