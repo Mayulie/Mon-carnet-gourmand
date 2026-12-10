@@ -1,23 +1,25 @@
-import { useState } from 'react'
-import './App.css'
-import Connexion from './composant/connexion/connexion'
+import { Routes, Route } from "react-router-dom";
+import Connexion from "./pages/connexion/connexion.jsx";
+import Inscription from "./pages/inscription/inscription.jsx";
+import TableauDeBord from "./pages/tableau-de-bord/tableau-de-bord.jsx";
+import RouteProtegee from "./composant/RouteProtegee.jsx";
 
 function App() {
+    return (
+        <Routes>
+            <Route path="/" element={<Connexion />} />
+            <Route path="/inscription" element={<Inscription />} />
 
-  const [connecte, setConnecte] = useState(false)
-
- 
-  return (
-    <main>
-      <h1>Pâtisserie Carnet 4</h1>
-      {connecte?(
-        <p>Accueil</p>
-      ):(
-        <Connexion setConnecte={setConnecte}/>
-      )}
-     
-    </main>
-  )
+            <Route
+                path="/tableau-de-bord"
+                element={
+                    <RouteProtegee>
+                        <TableauDeBord />
+                    </RouteProtegee>
+                }
+            />
+        </Routes>
+    );
 }
 
-export default App
+export default App;

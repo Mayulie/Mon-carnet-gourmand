@@ -1,3 +1,4 @@
+
 import bcrypt from "bcryptjs";
 import * as authModel from "../models/authModel.js";
 import { ErreurHttp } from "../erreurs.js";
@@ -9,6 +10,18 @@ export const inscriptionService = async (donnees) => {
 
     if (!nom || !prenom || !pseudo || !email || !mot_de_passe || !confirmation_mot_de_passe) {
         throw new ErreurHttp(400, "Tous les champs sont obligatoires");
+    }
+
+    // Vérification du nom et du prénom
+    const nomPrenomValide = /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u;
+
+    if (
+        !nomPrenomValide.test(nom.trim()) ||
+        !nomPrenomValide.test(prenom.trim()) ||
+        nom.trim().length > 50 ||
+        prenom.trim().length > 50
+    ) {
+        throw new ErreurHttp(400, "Nom ou prénom incorrect.");
     }
 
     const emailNormalise = email.trim().toLowerCase();
@@ -28,6 +41,13 @@ export const inscriptionService = async (donnees) => {
         throw new ErreurHttp(409, "Cet email est déjà utilisé");
     }
 
+    // Vérification du pseudo
+    const pseudoValide = /^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,10}$/;
+
+    if (!pseudoValide.test(pseudo)) {
+        throw new ErreurHttp(400, "Pseudo incorrect.");
+    }
+
     const pseudoDisponible = await authModel.pseudoUnique(pseudo);
 
     if (!pseudoDisponible) {
@@ -37,8 +57,8 @@ export const inscriptionService = async (donnees) => {
     const mot_de_passe_hash = await bcrypt.hash(mot_de_passe, 10);
 
     const nouvelUtilisateur = await authModel.inscription(
-        nom,
-        prenom,
+        nom.trim(),
+        prenom.trim(),
         pseudo,
         emailNormalise,
         mot_de_passe_hash
@@ -60,6 +80,7 @@ export const connexionService = async (donnees) => {
     if (!emailValide.test(emailNormalise)) {
         throw new ErreurHttp(422, "L'adresse email est invalide");
     }
+
     const utilisateur = await authModel.connexionParEmail(emailNormalise);
 
     if (!utilisateur) {
@@ -75,7 +96,11 @@ export const connexionService = async (donnees) => {
         throw new ErreurHttp(401, "Email ou mot de passe incorrect");
     }
 
-    const token = jwt.sign({ sub: utilisateur.id }, process.env.JWT_SECRET, { expiresIn: "24h" });
+    const token = jwt.sign(
+        { sub: utilisateur.id },
+        process.env.JWT_SECRET,
+        { expiresIn: "24h" }
+    );
 
     const { mot_de_passe_hash, ...compte } = utilisateur;
 
@@ -87,9 +112,7 @@ export const recupererMoiService = async (id) => {
 
     if (!utilisateur) {
         throw new ErreurHttp(404, "Utilisateur introuvable");
-
     }
 
     return utilisateur;
 };
-

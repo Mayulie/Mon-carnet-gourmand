@@ -2,16 +2,17 @@
 export const appeler = async (route, option = {}) => {
 
     const reponse = await fetch(`/api/auth${route}`, {
+        credentials: "include",
         headers: {
             "Content-Type": "application/json"
         },
         ...option,
     });
 
-    const donnees = await reponse.json();
+    const donnees = await reponse.json().catch(() => ({}));
 
     if (!reponse.ok) {
-        throw new Error("Une erreur est survenue");
+        throw new Error(donnees.message);
     }
 
     return donnees
@@ -35,5 +36,5 @@ export const deconnecter = () =>
         method: "POST"
     });
 
-export const recupererMoi = () => 
+export const recupererMoi = () =>
     appeler("/moi"); 

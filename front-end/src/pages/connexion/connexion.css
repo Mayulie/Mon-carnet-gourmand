@@ -1,0 +1,78 @@
+/* Page de connexion */
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #fbf3ef;
+    font-family: Arial, sans-serif;
+}
+
+/* Carte de connexion */
+main form {
+    width: 100%;
+    max-width: 380px;
+    padding: 35px;
+    background-color: #fffdfb;
+    border: 1px solid #f0dcd5;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(160, 115, 105, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+main h1 {
+    color: #a87578;
+    margin-bottom: 25px;
+}
+
+/* Champs */
+main input {
+    padding: 12px;
+    border: 1px solid #e8cbc5;
+    border-radius: 10px;
+    background-color: #fff9f7;
+    font-size: 15px;
+}
+
+main input:focus {
+    outline: none;
+    border-color: #c58f96;
+    box-shadow: 0 0 5px rgba(197, 143, 150, 0.3);
+}
+
+/* Bouton */
+main form button {
+    margin-top: 12px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background-color: #d9a9ad;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+main form button:hover {
+    background-color: #c58f96;
+}
+
+/* Lien inscription */
+main > p {
+    color: #987477;
+    margin-top: 20px;
+}
+
+main a {
+    color: #b87982;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,131 @@
+
+* {
+    box-sizing: border-box;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #fff3f0;
+    font-family: "Trebuchet MS", sans-serif;
+    color: #59464c;
+}
+
+/* La carte du formulaire */
+main > form {
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 35px;
+    background: #fffdf9;
+    border: 2px solid #f5dce2;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px rgba(190, 130, 145, 0.15);
+}
+
+/* Le titre */
+main h1 {
+    text-align: center;
+    color: #c77d91;
+    margin-bottom: 20px;
+}
+
+/* Les étiquettes */
+main label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #9c7180;
+}
+
+/* Les champs */
+main input {
+    padding: 12px 14px;
+    border: 1px solid #ead5dc;
+    border-radius: 12px;
+    background: #fff8fa;
+    font-size: 14px;
+    outline: none;
+}
+
+main input:focus {
+    border-color: #d99aaf;
+    box-shadow: 0 0 0 3px #fce8ee;
+}
+
+/* Les boutons */
+main button {
+    margin-top: 12px;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    background: #d995aa;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+main button:hover {
+    background: #bd7890;
+    transform: translateY(-2px);
+}
+
+/* Le texte sous le formulaire */
+main > p {
+    margin: 18px 0 0;
+    font-size: 14px;
+}
+
+.fond-popup {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-inscription {
+    background-color: #fffdfb;
+    padding: 35px;
+    width: 90%;
+    max-width: 380px;
+    border: 1px solid #eadbd6;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(160, 115, 105, 0.15);
+    text-align: center;
+}
+
+.popup-inscription h2 {
+    color: #a87578;
+    margin-bottom: 15px;
+}
+
+.popup-inscription p {
+    color: #806d69;
+    line-height: 1.5;
+}
+
+.popup-inscription button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background-color: #d9a9ad;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.popup-inscription button:hover {
+    background-color: #c58f96;
+}
